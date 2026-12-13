@@ -1,0 +1,22 @@
+# Faoxima connector admin panel
+# Upload to: <document root>/faoxima-admin/.htaccess (next to index.php)
+
+Options -Indexes -MultiViews
+DirectoryIndex index.php
+
+# Only index.php is meant to be reached here.
+<FilesMatch "(^\.|~$|\.(?i:bak|old|orig|save|swp|tmp|log|ini|env|conf|sql|sqlite|db|json|lock|md|txt|yml|yaml|xml|sh|zip|tar|gz|7z|rar|phar|inc)$)">
+    <IfModule mod_authz_core.c>
+        Require all denied
+    </IfModule>
+    <IfModule !mod_authz_core.c>
+        Order allow,deny
+        Deny from all
+    </IfModule>
+</FilesMatch>
+
+<IfModule mod_headers.c>
+    Header always set X-Robots-Tag "noindex, nofollow"
+    Header always set X-Frame-Options "DENY"
+    Header always unset X-Powered-By
+</IfModule>

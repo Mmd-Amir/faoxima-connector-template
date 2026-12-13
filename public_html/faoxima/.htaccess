@@ -1,0 +1,20 @@
+# Faoxima connector for the upstream panel: parent folder of the API.
+# Upload to: <document root>/faoxima/.htaccess
+# The API itself is in the v1 subfolder (faoxima/v1/index.php + .htaccess).
+# Nothing in this folder is served: /faoxima/ and any other path here -> 404.
+
+Options -Indexes -MultiViews
+DirectoryIndex disabled
+<IfModule mod_dir.c>
+    DirectorySlash Off
+</IfModule>
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteRule ^ - [R=404,L]
+</IfModule>
+
+<IfModule mod_headers.c>
+    Header always set X-Content-Type-Options "nosniff"
+    Header always unset X-Powered-By
+</IfModule>

@@ -1,0 +1,53 @@
+# Faoxima connector for the upstream panel: the API folder.
+# Upload to: <document root of connector.example.com>/faoxima/v1/.htaccess
+#   (usually /home/CPANELUSER/public_html/faoxima/v1/.htaccess, next to index.php)
+# Base URL for Faoxima: https://connector.example.com/faoxima/v1
+# Needs mod_rewrite and AllowOverride FileInfo, Options, Indexes and AuthConfig.
+# cPanel's default "AllowOverride All" covers this.
+
+# No directory listing, no content negotiation, no index page, and no
+# "/faoxima/v1 -> /faoxima/v1/" redirect (the contract forbids redirects).
+Options -Indexes -MultiViews
+DirectoryIndex disabled
+<IfModule mod_dir.c>
+    DirectorySlash Off
+</IfModule>
+
+# The folder URL itself (/faoxima/v1, no slash) is not an endpoint; Faoxima
+# always calls paths under it (/faoxima/v1/health, ...). mod_rewrite cannot
+# see this URL, so answer it here with a plain 404.
+<IfModule mod_alias.c>
+    RedirectMatch 404 /v1$
+</IfModule>
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # Hand the Authorization header to PHP. CGI/FastCGI/suPHP/LSAPI drop it
+    # otherwise and every request would get 401.
+    RewriteCond %{HTTP:Authorization} .
+    RewriteRule ^ - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]
+
+    # /faoxima/v1, /faoxima/v1/ and /faoxima/v1/... -> index.php, internally.
+    # REDIRECT_STATUS is set on the internal pass that serves index.php, so
+    # this runs once.
+    RewriteCond %{ENV:REDIRECT_STATUS} ^$
+    RewriteRule ^ index.php [L,QSA]
+</IfModule>
+
+# Never serve hidden files, backups, logs, configs, databases or scripts
+# other than the front controller, even if one is uploaded here by mistake.
+<FilesMatch "(^\.|~$|\.(?i:bak|old|orig|save|swp|swo|tmp|log|ini|env|conf|cnf|sql|sqlite|sqlite3|db|json|lock|dist|md|txt|yml|yaml|xml|sh|zip|tar|gz|tgz|7z|rar|phar|inc)$)">
+    <IfModule mod_authz_core.c>
+        Require all denied
+    </IfModule>
+    <IfModule !mod_authz_core.c>
+        Order allow,deny
+        Deny from all
+    </IfModule>
+</FilesMatch>
+
+<IfModule mod_headers.c>
+    Header always set X-Content-Type-Options "nosniff"
+    Header always unset X-Powered-By
+</IfModule>

@@ -1,0 +1,11 @@
+# Private application directory. It must live OUTSIDE the web root
+# (e.g. /home/CPANELUSER/faoxima-app). This file is only a safety net in case
+# it is ever uploaded below public_html by mistake.
+Options -Indexes
+<IfModule mod_authz_core.c>
+    Require all denied
+</IfModule>
+<IfModule !mod_authz_core.c>
+    Order allow,deny
+    Deny from all
+</IfModule>
