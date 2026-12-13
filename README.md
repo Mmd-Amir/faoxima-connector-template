@@ -65,4 +65,4 @@ https://connector.example.org/faoxima-setup/
 https://connector.example.org/faoxima/v1
 ```
 
-[مجوز نمونه](LICENSE) · [مجوز فونت وزیرمتن](public_html/faoxima-ui/fonts/Vazirmatn-OFL.txt)
+[مجوز نمونه](LICENSE)
