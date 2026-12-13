@@ -5,6 +5,14 @@
 <h1 align="center">نمونهٔ کانکتور فاکسیما</h1>
 <p align="center">نمونهٔ اتصال یک پنل وایرگارد به فاکسیما، با نصاب مرورگری و پنل مدیریت فارسی</p>
 
+## ⚠️ این بسته نمونه است و برای اتصال مستقیم به پنل شما آماده نیست
+
+> [!IMPORTANT]
+> **فایل‌های این مخزن یک نمونهٔ وایرگارد هستند. قبل از نصب و اتصال به فاکسیما، درایور و تنظیمات باید با API پنل شما تطبیق داده شوند.**
+>
+> **پوشهٔ نمونه، [پرامپت آماده](AI-PROMPT.md) و مستندات API پنل خودتان را با هم به دستیار کدنویسی بدهید. خروجی تکمیل‌شدهٔ همان پنل را روی هاست نصب کنید.**
+
+
 <p align="center">
   <a href="https://github.com/Mmd-Amir/faoxima-connector-template/archive/refs/heads/main.zip"><img src="https://img.shields.io/badge/Download-ZIP-7C4DFF?style=for-the-badge&amp;logo=github&amp;logoColor=white" alt="دانلود ZIP"></a>
   <a href="AI-PROMPT.md"><img src="https://img.shields.io/badge/AI-Implementation%20Prompt-6644BB?style=for-the-badge" alt="پرامپت آمادهٔ پیاده‌سازی"></a>
