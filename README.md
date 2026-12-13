@@ -3,7 +3,7 @@
 </p>
 
 <h1 align="center">نمونهٔ کانکتور فاکسیما</h1>
-<p align="center">قالب آماده برای ساخت کانکتور پنل خودت، با نصاب مرورگری و پنل مدیریت فارسی</p>
+<p align="center">نمونهٔ اتصال یک پنل وایرگارد به فاکسیما، با نصاب مرورگری و پنل مدیریت فارسی</p>
 
 <p align="center">
   <a href="https://github.com/Mmd-Amir/faoxima-connector-template/archive/refs/heads/main.zip"><img src="https://img.shields.io/badge/Download-ZIP-7C4DFF?style=for-the-badge&amp;logo=github&amp;logoColor=white" alt="دانلود ZIP"></a>
